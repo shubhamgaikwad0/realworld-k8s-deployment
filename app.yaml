@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: realworld-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: realworld
+  template:
+    metadata:
+      labels:
+        app: realworld
+    spec:
+      containers:
+      - name: app
+        image: shubham927/realworld-app
+        ports:
+        - containerPort: 3001
+        env:
+        - name: DEV_DB_USERNAME
+          value: "postgres"
+        - name: DEV_DB_PASSWORD
+          value: "postgres"
+        - name: DEV_DB_NAME
+          value: "realworld"
+        - name: DEV_DB_HOSTNAME
+          value: "postgres"
+        - name: DEV_DB_DIALECT
+          value: "postgres"
